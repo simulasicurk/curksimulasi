@@ -1,405 +1,601 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Simulasi Angsuran Credit Union Remaung Kecubung</title>
-  <style>
-    :root {
-      --primary: #0f02fa;
-      --accent: #fa0202;
-      --bg: #f3f6fc;
-      --card: #ffffff;
-    }
-    body {
-      font-family: 'Segoe UI', Roboto, sans-serif;
-      background: var(--bg);
-      color: #0f172a;
-      margin: 0;
-    }
-    .wrap {
-      max-width: 1100px;
-      margin: 20px auto;
-      background: var(--card);
-      border-radius: 12px;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
-      padding: 24px;
-    }
-
-    header {
-      text-align: center;
-      padding: 20px;
-      background: var(--card);
-      border-radius: 12px 12px 0 0;
-    }
-    header img {
-      width: 80px;
-      height: auto;
-      display: block;
-      margin: 0 auto 10px auto;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 22px;
-    }
-    .credit { color: var(--accent); font-style: italic; }
-    .remaung { color: var(--primary); font-weight: bold; }
-    .subtitle { color: #0f172a; margin-top: 8px; font-size: 18px; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-      margin-top: 16px;
-    }
-    label { font-size: 14px; color: #334155; }
-    input {
-      width: 100%;
-      padding: 10px;
-      margin-top: 4px;
-      border-radius: 8px;
-      border: 1px solid #dbeafe;
-      font-size: 15px;
-    }
-    .btn {
-      background: var(--primary);
-      color: white;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .btn.secondary { background: var(--accent); }
-    .btn.export { background: #2563eb; }
-    .flex { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 16px;
-      font-size: 14px;
-    }
-    th {
-      background: var(--primary);
-      color: white;
-      padding: 8px;
-      text-align: center;
-    }
-    td {
-      border-bottom: 1px solid #e2e8f0;
-      text-align: right;
-      padding: 6px 8px;
-    }
-    td:first-child, th:first-child { text-align: left; }
-
-    .result-box {
-      display: none;
-      margin-top: 16px;
-      background: var(--primary);
-      color: white;
-      border-radius: 8px;
-      padding: 12px 16px;
-      text-align: center;
-      font-size: 16px;
-      position: relative;
-    }
-    .copy-btn {
-      background: var(--accent);
-      border: none;
-      color: white;
-      padding: 6px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 13px;
-      position: absolute;
-      right: 12px;
-      top: 12px;
-    }
-
-    .totals {
-      margin-top: 16px;
-      display: flex;
-      justify-content: space-around;
-      flex-wrap: wrap;
-      background: #f9fafb;
-      padding: 10px;
-      border-radius: 8px;
-      font-weight: bold;
-      color: #0f172a;
-    }
-    .totals div { margin: 4px 0; }
-
-    .footer-text {
-      text-align: center;
-      margin-top: 16px;
-      font-size: 12px;
-      color: #64748b;
-    }
-
-    @media (max-width: 768px) {
-  .wrap { 
-    margin: 10px; 
-    padding: 16px; 
-    background: #ffffff;
-  }
-
-  header { 
-    background: #ffffff; 
-    color: #000000; 
-    text-align: center;
-  }
-
-  header img {
-    width: 80px;
-    height: auto;
-    margin: 0 auto 8px auto;
-    display: block;
-  }
-
-  header h1 {
-    margin: 0;
-    font-size: 18px;
-  }
-
-  header h1 .credit { 
-    color: #fa0202; /* merah */
-    font-style: italic;
-    font-size: 16px;
-  }
-
-  header h1 .remaung { 
-    color: #0f02fa; /* biru */
-    font-weight: bold;
-    font-size: 18px;
-  }
-
-  .subtitle { 
-    color: #000000; /* hitam */
-    font-family: 'Segoe UI', sans-serif;
-    font-size: 16px;
-    margin-top: 6px;
-  }
-
-  .result-box { 
-    font-size: 15px; 
-  }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulasi Angsuran Credit Union Remaung Kecubung</title>
+<style>
+:root{
+  --blue:#0066B3;--blue2:#0085CA;--navy:#064575;--pale:#EAF5FC;
+  --paler:#F4F9FD;--line:#D8E8F4;--ink:#18364D;--muted:#688096;
+  --green:#0D9877;--red:#C84B55;--white:#fff;
 }
-
-  </style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#edf7fd 0%,#e5f2fb 48%,#f7fbfe 100%);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif}
+.wrap{max-width:1220px;margin:24px auto;padding:0 20px 24px}
+header{display:flex;align-items:center;gap:18px;padding:22px 28px;background:linear-gradient(112deg,#005A9C 0%,#0079BD 58%,#1497D1 100%);border-radius:20px;box-shadow:0 12px 28px rgba(0,82,142,.18);color:#fff}
+header img{width:68px;height:68px;object-fit:contain;background:#fff;border-radius:15px;padding:5px}
+.brand h1{margin:0;font-size:23px;font-weight:750;letter-spacing:.1px}
+.brand .subtitle{margin-top:5px;font-size:14px;color:#e2f4ff}
+.panel{background:#fff;border:1px solid #e1edf5;border-radius:17px;padding:22px;margin-top:18px;box-shadow:0 7px 22px rgba(30,86,125,.06)}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.section-title{margin:0;font-size:17px;color:#075b98;font-weight:750}
+.disbursement-control{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.disbursement-control label{margin:0;font-size:11px;color:#688096;font-weight:650}
+.disbursement-date{width:142px!important;padding:6px 7px!important;border:1px solid #d5e5ef!important;border-radius:8px!important;background:#f8fbfe!important;font-size:11px!important;color:#31556e!important}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+label{display:block;font-size:13px;font-weight:650;color:#49677e;margin-bottom:7px}
+input{width:100%;padding:12px 13px;border:1px solid #cfe0ed;border-radius:10px;background:#fbfdff;color:var(--ink);font-size:15px;outline:none}
+input:focus{border-color:#1688c8;box-shadow:0 0 0 3px rgba(0,133,202,.12)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.btn{border:0;border-radius:10px;padding:11px 17px;background:linear-gradient(110deg,#0066B3,#0085CA);color:white;font-weight:700;cursor:pointer;box-shadow:0 4px 10px rgba(0,102,179,.14)}
+.btn:hover{filter:brightness(1.06)}
+.btn.secondary{background:#edf4f9;color:#31556e;box-shadow:none;border:1px solid #d8e6ef}
+.btn.export{background:#0875b5}
+.result{display:none;margin-top:18px;padding:18px 22px;border-radius:15px;background:linear-gradient(110deg,#0066B3,#0789C7);color:white;box-shadow:0 9px 22px rgba(0,102,179,.16)}
+.result-line{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:18px;font-weight:700}
+.result-line strong{font-size:22px}
+.copy-icon{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid rgba(255,255,255,.5);border-radius:8px;background:rgba(255,255,255,.13);color:#fff;cursor:pointer}
+.copy-icon:hover,.copy-icon.copied{background:rgba(255,255,255,.3)}
+.stats{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:#fff;border:1px solid #dfebf3;border-radius:14px;padding:15px;box-shadow:0 5px 15px rgba(30,86,125,.045)}
+.stat-label{font-size:12px;color:#6b8294;font-weight:650}
+.stat-value{margin-top:7px;font-size:18px;font-weight:750;color:#075b98;overflow-wrap:anywhere}
+.stat-value.green{color:var(--green)}
+.table-panel{margin-top:18px;background:#fff;border:1px solid #dceaf4;border-radius:17px;overflow:hidden;box-shadow:0 7px 22px rgba(30,86,125,.06)}
+.table-title{padding:17px 20px 12px;font-size:17px;font-weight:750;color:#075b98}
+.table-scroll{max-height:540px;overflow:auto;border-top:1px solid #e3edf4}
+table{width:100%;min-width:780px;border-collapse:separate;border-spacing:0;font-size:13px}
+thead th{position:sticky;top:0;z-index:3;background:linear-gradient(105deg,#075b98,#0085CA);color:white;padding:12px 10px;text-align:center;white-space:nowrap;box-shadow:0 2px 4px rgba(0,45,80,.12)}
+tbody td{padding:9px 10px;border-bottom:1px solid #e8f0f5;text-align:right;white-space:nowrap;background:#fff}
+tbody tr:nth-child(even) td{background:#f4f9fd}
+tbody tr:hover td{background:#e9f5fc}
+tbody td:first-child{text-align:center;font-weight:700;color:#42647c}
+tbody td:nth-child(2){text-align:center}
+.installment-cell{text-align:right!important}
+.installment-content{display:inline-flex;align-items:center;justify-content:flex-end;gap:7px}
+.edit-icon{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border:1px solid #c9dfed;border-radius:7px;background:#f0f8fd;color:#0875b5;cursor:pointer;vertical-align:middle}
+.edit-icon:hover,.edit-icon.active{background:#dceffc;border-color:#78b8dc}
+.payment-editor{display:none;margin-top:7px;min-width:145px}
+.payment-editor.open{display:block}
+.payment-editor input{width:145px;padding:7px 8px;font-size:13px;text-align:right}
+.payment-editor small{display:block;margin-top:3px;color:#6b8294;font-size:10px}
+.extra-payment{color:#087b61;font-weight:750}
+.totals{display:none;gap:10px;flex-wrap:wrap;padding:15px 18px;background:#f3f8fc;border-top:1px solid #dfebf3}
+.totals div{flex:1 1 180px;font-size:13px;color:#49677e}
+.totals strong{display:block;margin-top:4px;color:#164d73;font-size:15px}
+.note{padding:13px 18px;background:#f7fbfe;border-top:1px solid #e5eef4;color:#627b8e;font-size:12px;line-height:1.55}
+.footer{text-align:center;color:#7890a1;font-size:11px;padding:18px 0 4px}
+@media(max-width:760px){
+ .wrap{margin:12px auto;padding:0 10px 18px}
+ header{padding:17px;border-radius:15px;gap:12px}
+ header img{width:54px;height:54px}
+ .brand h1{font-size:17px}
+ .brand .subtitle{font-size:12px}
+ .panel{padding:16px}
+ .section-heading{align-items:flex-start;flex-wrap:wrap}
+ .disbursement-control{margin-left:auto}
+ .disbursement-date{width:136px!important}
+ .grid{grid-template-columns:1fr;gap:12px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stat-value{font-size:15px}
+ .result-line{font-size:15px}
+ .result-line strong{font-size:19px}
+}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <img src="https://raw.githubusercontent.com/simulasicurk/curksimulasi/main/logo%20curk.png" alt="Logo CU Remaung Kecubung" />
-      <h1>
-        <span class="credit">Credit Union</span> 
-        <span class="remaung">Remaung Kecubung</span>
-      </h1>
-      <div class="subtitle">Simulasi Pinjaman</div>
-    </header>
+<main class="wrap">
+<header>
+  <img src="https://raw.githubusercontent.com/simulasicurk/curksimulasi/main/logo%20curk.png" alt="Logo CU Remaung Kecubung">
+  <div class="brand">
+    <h1>Credit Union Remaung Kecubung</h1>
+    <div class="subtitle">Simulasi Pinjaman</div>
+  </div>
+</header>
 
-    <div class="grid">
-      <div>
-        <label>Jumlah Pinjaman (Rp)</label>
-        <input id="amount" type="text" placeholder="Contoh: 100.000.000" />
-      </div>
-      <div>
-        <label>Suku Bunga per Bulan (%)</label>
-        <input id="rate" type="number" step="0.01" placeholder="Contoh: 1" />
-      </div>
-      <div>
-        <label>Tenor (Bulan)</label>
-        <input id="tenor" type="number" placeholder="Contoh: 60" />
-      </div>
+<section class="panel">
+  <div class="section-heading">
+    <h2 class="section-title">Data Pinjaman</h2>
+    <div class="disbursement-control">
+      <label for="disbursementDate">Tgl. Cair</label>
+      <input id="disbursementDate" class="disbursement-date" type="date" aria-label="Tanggal pencairan kredit">
     </div>
+  </div>
+  <div class="grid">
+    <div><label for="amount">Jumlah Pinjaman (Rp)</label><input id="amount" type="text" inputmode="numeric" placeholder="Contoh: 10.000.000"></div>
+    <div><label for="rate">Suku Bunga per Bulan (%)</label><input id="rate" type="number" min="0" step="0.01" placeholder="Contoh: 1,5"></div>
+    <div><label for="tenor">Tenor (Bulan)</label><input id="tenor" type="number" min="1" step="1" placeholder="Contoh: 12"></div>
+  </div>
+  <div class="actions">
+    <button id="calc" class="btn">Hitung Simulasi</button>
+    <button id="reset" class="btn secondary">Reset</button>
+    <button id="export" class="btn export">Download CSV</button>
+    <button id="pdf" class="btn export">Download PDF</button>
+  </div>
+</section>
 
-    <div class="flex">
-      <button id="calc" class="btn">Hitung</button>
-      <button id="reset" class="btn secondary">Reset</button>
-      <button id="export" class="btn export">Download CSV</button>
-      <button id="pdf" class="btn export">Download PDF</button>
-    </div>
+<section id="resultBox" class="result">
+  <div class="result-line">
+    <span>Angsuran per bulan:</span><strong id="resultAmount"></strong>
+    <button id="copyBtn" class="copy-icon" title="Salin ringkasan pinjaman" aria-label="Salin ringkasan pinjaman">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+    </button>
+  </div>
+</section>
 
-    <div id="resultBox" class="result-box">
-      <span id="resultText">Angsuran per bulan: Rp 0</span>
-      <button id="copyBtn" class="copy-btn">Salin</button>
-    </div>
+<section id="stats" class="stats">
+  <div class="stat"><div class="stat-label">Estimasi pelunasan</div><div id="sPayoff" class="stat-value">-</div></div>
+  <div class="stat"><div class="stat-label">Total dibayar</div><div id="sPaid" class="stat-value">-</div></div>
+  <div class="stat"><div class="stat-label">Total bunga</div><div id="sInterest" class="stat-value">-</div></div>
+  <div class="stat"><div class="stat-label">Penghematan bunga</div><div id="sSaving" class="stat-value green">-</div></div>
+</section>
 
+<section id="tablePanel" class="table-panel" style="display:none">
+  <div class="table-title">Jadwal Angsuran</div>
+  <div class="table-scroll">
     <table id="table">
-      <thead>
-        <tr>
-          <th>Bulan</th>
-          <th>Tanggal</th>
-          <th>Angsuran</th>
-          <th>Bunga</th>
-          <th>Pokok</th>
-          <th>Sisa Saldo</th>
-        </tr>
-      </thead>
+      <thead><tr><th>Angsuran Ke</th><th>Tanggal</th><th>Angsuran</th><th>Bunga</th><th>Pokok</th><th>Sisa Saldo</th></tr></thead>
       <tbody></tbody>
     </table>
-
-    <div id="totals" class="totals" style="display:none;">
-      <div>Total Angsuran: <span id="tAngsuran"></span></div>
-      <div>Total Pokok: <span id="tPokok"></span></div>
-      <div>Total Bunga: <span id="tBunga"></span></div>
-    </div>
-
-    <div class="footer-text">© 2025 Credit Union Remaung Kecubung. Semua Hak Dilindungi.</div>
   </div>
+  <div id="totals" class="totals">
+    <div>Total Angsuran<strong id="tAngsuran">-</strong></div>
+    <div>Total Pokok<strong id="tPokok">-</strong></div>
+    <div>Total Bunga<strong id="tBunga">-</strong></div>
+    <div>Jumlah Angsuran<strong id="tPeriod">-</strong></div>
+  </div>
+  <div class="note">Pembayaran lebih digunakan untuk membayar bunga periode berjalan terlebih dahulu. Sisa pembayaran mengurangi pokok pinjaman, sehingga bunga periode berikutnya dihitung dari saldo pokok terbaru. Angsuran normal pada periode berikutnya tetap mengikuti angsuran awal.</div>
+</section>
+<div class="footer">© 2026 Credit Union Remaung Kecubung. Semua Hak Dilindungi.</div>
+</main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script>
+const fmt = n => 'Rp ' + Math.round(Number(n)||0).toLocaleString('id-ID');
+const round50 = n => Math.ceil(n/50)*50;
+const amountInput = document.getElementById('amount');
+const disbursementInput = document.getElementById('disbursementDate');
+let simulation = null;
+let exportData = null;
 
-  <script>
-    const fmt = n => 'Rp ' + Number(n).toLocaleString('id-ID');
-    const round50 = n => Math.ceil(n / 50) * 50;
+function localDateValue(date=new Date()){
+  const y=date.getFullYear();
+  const m=String(date.getMonth()+1).padStart(2,'0');
+  const d=String(date.getDate()).padStart(2,'0');
+  return `${y}-${m}-${d}`;
+}
+disbursementInput.value=localDateValue();
 
-    const amountInput = document.getElementById('amount');
-    amountInput.addEventListener('input', e => {
-      let v = e.target.value.replace(/[^0-9]/g, '');
-      e.target.value = v.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-    });
+amountInput.addEventListener('input', e => {
+  const digits=e.target.value.replace(/[^0-9]/g,'');
+  e.target.value=digits.replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+});
 
-    function buildTable(P, rate, nMonths) {
-      const tbody = document.querySelector('#table tbody');
-      tbody.innerHTML = '';
-      const data = [];
-      const startDate = new Date();
-      const r = rate / 100;
-      const angsuran = round50(P * r / (1 - Math.pow(1 + r, -nMonths)));
-      let saldo = P;
-      let totalPokok = 0, totalBunga = 0;
+function dateForPeriod(period){
+  const selected=disbursementInput.value || localDateValue();
+  const [year,month,day]=selected.split('-').map(Number);
+  // Angsuran pertama satu bulan setelah pencairan; tanggal asli dipertahankan,
+  // dan bila tanggal tidak tersedia pada bulan tujuan digunakan hari terakhir bulan itu.
+  const targetMonthIndex=(month-1)+period;
+  const targetYear=year+Math.floor(targetMonthIndex/12);
+  const targetMonth=(targetMonthIndex%12)+1;
+  const lastDay=new Date(targetYear,targetMonth,0).getDate();
+  const targetDay=Math.min(day,lastDay);
+  return new Date(targetYear,targetMonth-1,targetDay).toLocaleDateString('id-ID',{
+    day:'2-digit',month:'2-digit',year:'numeric'
+  });
+}
 
-      for (let m = 1; m <= nMonths; m++) {
-        let bunga, pokok;
-        if (m === nMonths) {
-          pokok = round50(saldo);
-          bunga = round50(angsuran - pokok);
-          saldo = 0;
-        } else {
-          bunga = round50(saldo * r);
-          pokok = round50(angsuran - bunga);
-          saldo -= pokok;
-        }
+// Metode angsuran dasar dipertahankan dari HTML awal:
+// angsuran = round50(P*r / (1-(1+r)^-n)); bunga dan pokok dibulatkan ke Rp50.
+// Angsuran terakhir disesuaikan khusus agar saldo tepat nol.
+function calculateRows(){
+  const {principal,rate,tenor,regularPayment,payments}=simulation;
+  const r=rate/100;
+  let balance=principal,totalPrincipal=0,totalInterest=0,totalPaid=0;
+  const rows=[];
+  const baselineInterest=calculateBaselineInterest(principal,rate,tenor,regularPayment);
 
-        totalPokok += pokok;
-        totalBunga += bunga;
+  for(let month=1;month<=tenor && balance>0;month++){
+    const interest=round50(balance*r);
+    let actualPayment=Number(payments[month-1]);
+    if(!Number.isFinite(actualPayment)||actualPayment<regularPayment) actualPayment=regularPayment;
 
-        const d = new Date(startDate);
-        d.setMonth(startDate.getMonth() + m);
-        const tgl = d.toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    let principalPaid,interestPaid,paid;
+    const isFinalScheduledMonth=(month===tenor);
+    const regularDue=balance+interest;
 
-        const row = { bulan: m, tanggal: tgl, angsuran, bunga, pokok, saldo: Math.max(0, Math.round(saldo)) };
-        data.push(row);
-        const tr = document.createElement('tr');
-        tr.innerHTML = `<td>${m}</td><td>${tgl}</td><td>${fmt(angsuran)}</td><td>${fmt(bunga)}</td><td>${fmt(pokok)}</td><td>${fmt(row.saldo)}</td>`;
-        tbody.appendChild(tr);
-      }
-
-      const totalAngsuran = totalPokok + totalBunga;
-      document.getElementById('totals').style.display = 'flex';
-      document.getElementById('tPokok').innerText = fmt(totalPokok);
-      document.getElementById('tBunga').innerText = fmt(totalBunga);
-      document.getElementById('tAngsuran').innerText = fmt(totalAngsuran);
-
-      return { data, angsuran, totalPokok, totalBunga, totalAngsuran };
+    if(isFinalScheduledMonth && actualPayment<=regularPayment){
+      // Perlakuan khusus angsuran terakhir dari HTML awal:
+      // pokok = round50(saldo); bunga = round50(angsuran - pokok); saldo = 0.
+      principalPaid=round50(balance);
+      interestPaid=round50(regularPayment-principalPaid);
+      paid=principalPaid+interestPaid;
+      balance=0;
+    } else {
+      interestPaid=interest;
+      paid=Math.min(balance+interest,Math.max(interest,Math.round(actualPayment)));
+      principalPaid=Math.min(balance,Math.max(0,round50(paid-interestPaid)));
+      balance=Math.max(0,Math.round(balance-principalPaid));
+      paid=interestPaid+principalPaid;
     }
 
-    document.getElementById('calc').addEventListener('click', () => {
-      const P = Number(amountInput.value.replace(/\./g, ''));
-      const rate = Number(document.getElementById('rate').value);
-      const n = Number(document.getElementById('tenor').value);
-      if (!P || !rate || !n) {
-        alert('Mohon lengkapi semua kolom input!');
-        return;
-      }
-      const { data, angsuran, totalPokok, totalBunga, totalAngsuran } = buildTable(P, rate, n);
-      window._data = { rows: data, totalPokok, totalBunga, totalAngsuran };
-      const box = document.getElementById('resultBox');
-      document.getElementById('resultText').innerText = `Angsuran per bulan: ${fmt(angsuran)}`;
-      box.style.display = 'block';
+    totalPrincipal+=principalPaid;
+    totalInterest+=interestPaid;
+    totalPaid+=paid;
+    rows.push({
+      month,date:dateForPeriod(month),regular:regularPayment,
+      payment:paid,interest:interestPaid,principal:principalPaid,
+      balance,extra:paid>regularPayment
     });
+    if(balance<=0) break;
+  }
 
-    document.getElementById('copyBtn').addEventListener('click', () => {
-      const text = document.getElementById('resultText').innerText;
-      navigator.clipboard.writeText(text);
-      alert('Angsuran berhasil disalin!');
+  simulation.rows=rows;
+  simulation.totalPrincipal=totalPrincipal;
+  simulation.totalInterest=totalInterest;
+  simulation.totalPaid=totalPaid;
+  simulation.paidOff=balance<=0;
+  simulation.baselineInterest=baselineInterest;
+  render();
+}
+
+function calculateBaselineInterest(principal,rate,tenor,regularPayment){
+  const r=rate/100;
+  let balance=principal,total=0;
+  for(let month=1;month<=tenor && balance>0;month++){
+    const interest=round50(balance*r);
+    let principalPaid;
+    if(month===tenor){
+      principalPaid=round50(balance);
+      total+=round50(regularPayment-principalPaid);
+      balance=0;
+    }else{
+      principalPaid=round50(regularPayment-interest);
+      principalPaid=Math.min(balance,principalPaid);
+      balance=Math.max(0,Math.round(balance-principalPaid));
+      total+=interest;
+    }
+  }
+  return total;
+}
+
+function render(){
+  const tbody=document.querySelector('#table tbody');
+  tbody.innerHTML='';
+  simulation.rows.forEach(row=>{
+    const tr=document.createElement('tr');
+    const c1=document.createElement('td');c1.textContent=row.month;tr.appendChild(c1);
+    const c2=document.createElement('td');c2.textContent=row.date;tr.appendChild(c2);
+
+    const c3=document.createElement('td');c3.className='installment-cell';
+    const content=document.createElement('div');content.className='installment-content';
+    const amount=document.createElement('span');
+    amount.textContent=fmt(row.payment);
+    if(row.extra) amount.classList.add('extra-payment');
+
+    const edit=document.createElement('button');
+    edit.type='button';edit.className='edit-icon';edit.title='Ubah pembayaran angsuran ke-'+row.month;
+    edit.setAttribute('aria-label','Ubah pembayaran angsuran ke-'+row.month);
+    edit.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>';
+
+    const editor=document.createElement('div');editor.className='payment-editor';
+    const input=document.createElement('input');input.type='number';input.min=String(row.regular);input.step='50';
+    input.value=row.payment;input.dataset.month=row.month;
+    input.setAttribute('aria-label','Nominal pembayaran angsuran ke-'+row.month);
+    const hint=document.createElement('small');hint.textContent='Minimal '+fmt(row.regular);
+    editor.append(input,hint);
+    edit.addEventListener('click',()=>{
+      const opened=editor.classList.toggle('open');
+      edit.classList.toggle('active',opened);
+      if(opened){input.focus();input.select();}
     });
+    content.append(amount,edit);c3.append(content,editor);tr.appendChild(c3);
 
-    document.getElementById('reset').addEventListener('click', () => {
-      amountInput.value = '';
-      document.getElementById('rate').value = '';
-      document.getElementById('tenor').value = '';
-      document.querySelector('#table tbody').innerHTML = '';
-      document.getElementById('resultBox').style.display = 'none';
-      document.getElementById('totals').style.display = 'none';
+    [row.interest,row.principal,row.balance].forEach(value=>{
+      const td=document.createElement('td');td.textContent=fmt(value);tr.appendChild(td);
     });
+    tbody.appendChild(tr);
+  });
 
-    // ✅ PDF proporsional + footer
-    document.getElementById('pdf').addEventListener('click', async () => {
-      if (!window._data) return alert('Harap lakukan perhitungan terlebih dahulu.');
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
-      const pageWidth = doc.internal.pageSize.getWidth();
-      const pageHeight = doc.internal.pageSize.getHeight();
+  document.getElementById('resultBox').style.display='block';
+  document.getElementById('stats').style.display='grid';
+  document.getElementById('tablePanel').style.display='block';
+  document.getElementById('totals').style.display='flex';
+  document.getElementById('resultAmount').textContent=fmt(simulation.regularPayment);
+  document.getElementById('sPayoff').textContent=simulation.rows.length+' bulan';
+  document.getElementById('sPaid').textContent=fmt(simulation.totalPaid);
+  document.getElementById('sInterest').textContent=fmt(simulation.totalInterest);
+  const saving=Math.max(0,simulation.baselineInterest-simulation.totalInterest);
+  document.getElementById('sSaving').textContent=fmt(saving);
+  document.getElementById('tAngsuran').textContent=fmt(simulation.totalPaid);
+  document.getElementById('tPokok').textContent=fmt(simulation.totalPrincipal);
+  document.getElementById('tBunga').textContent=fmt(simulation.totalInterest);
+  document.getElementById('tPeriod').textContent=simulation.rows.length+' bulan';
 
-      // 🖼️ Logo di tengah
-      const imgUrl = 'https://raw.githubusercontent.com/simulasicurk/curksimulasi/main/logo%20curk.png';
-      const img = new Image();
-      img.src = imgUrl;
-      await img.decode();
-      const imgW = 60, imgH = 60;
-      doc.addImage(img, 'PNG', (pageWidth - imgW) / 2, 30, imgW, imgH);
+  exportData={
+    disbursementDate:simulation.disbursementDate,
+    principal:simulation.principal,rate:simulation.rate,tenor:simulation.tenor,
+    regularPayment:simulation.regularPayment,rows:simulation.rows,
+    totalPaid:simulation.totalPaid,totalPrincipal:simulation.totalPrincipal,
+    totalInterest:simulation.totalInterest
+  };
+}
 
-      // 🏷️ Judul tengah
-      doc.setFontSize(16);
-      doc.setTextColor(250, 2, 2);
-      const title1 = 'Credit Union';
-      const title2 = 'Remaung Kecubung';
-      const w1 = doc.getTextWidth(title1);
-      const w2 = doc.getTextWidth(title2);
-      const totalW = w1 + w2 + 8;
-      const startX = (pageWidth - totalW) / 2;
-      const yTitle = 110;
-      doc.text(title1, startX, yTitle);
-      doc.setTextColor(15, 2, 250);
-      doc.text(title2, startX + w1 + 8, yTitle);
+// Saat nominal pembayaran diubah, nilai baru langsung disimpan dan seluruh jadwal dihitung ulang.
+// Pembayaran tidak boleh kurang dari angsuran normal.
+document.querySelector('#table tbody').addEventListener('change',e=>{
+  if(!e.target.matches('.payment-editor input')) return;
+  const month=Number(e.target.dataset.month),value=Number(e.target.value);
+  if(!Number.isFinite(value)||value<simulation.regularPayment){
+    alert('Pembayaran tidak boleh kurang dari angsuran normal '+fmt(simulation.regularPayment)+'.');
+    render();return;
+  }
+  simulation.payments[month-1]=Math.round(value);
+  calculateRows();
+});
 
-      // 🏷️ Subjudul di bawahnya
-      doc.setFontSize(14);
-      doc.text('Simulasi Pinjaman', pageWidth / 2, 135, { align: 'center' });
+disbursementInput.addEventListener('change',()=>{
+  if(!disbursementInput.value){
+    disbursementInput.value=localDateValue();
+  }
+  if(simulation){
+    simulation.disbursementDate=disbursementInput.value;
+    calculateRows();
+  }
+});
 
-      // 📋 Tabel
-      const body = window._data.rows.map(r => [
-        r.bulan, r.tanggal, fmt(r.angsuran), fmt(r.bunga), fmt(r.pokok), fmt(r.saldo)
-      ]);
-      doc.autoTable({
-        head: [['Bulan','Tanggal','Angsuran','Bunga','Pokok','Sisa Saldo']],
-        body,
-        startY: 160,
-        theme: 'grid',
-        styles: { halign: 'right', fontSize: 9 },
-        headStyles: { fillColor: [15, 2, 250], textColor: 255, halign: 'center' },
-        columnStyles: { 0: { halign: 'center' }, 1: { halign: 'center' } }
-      });
+document.getElementById('calc').addEventListener('click',()=>{
+  const principal=Number(amountInput.value.replace(/\./g,''));
+  const rate=Number(document.getElementById('rate').value);
+  const tenor=Number(document.getElementById('tenor').value);
+  if(!principal||!Number.isFinite(rate)||rate<0||!tenor||!Number.isInteger(tenor)||tenor<1){
+    alert('Mohon isi jumlah pinjaman, suku bunga, dan tenor dengan benar.');return;
+  }
+  const r=rate/100;
+  // Formula persis dari HTML awal.
+  const regularPayment=rate===0?round50(principal/tenor):round50(principal*r/(1-Math.pow(1+r,-tenor)));
+  simulation={principal,rate,tenor,regularPayment,disbursementDate:disbursementInput.value,
+    payments:Array(tenor).fill(regularPayment),rows:[]};
+  calculateRows();
+});
 
-      // 📊 Total
-      const finalY = doc.lastAutoTable.finalY + 20;
-      doc.setFontSize(11);
-      doc.setTextColor(0,0,0);
-      doc.text(`Total Pokok : ${fmt(window._data.totalPokok)}`, 40, finalY);
-      doc.text(`Total Bunga : ${fmt(window._data.totalBunga)}`, 40, finalY + 15);
-      doc.text(`Total Angsuran : ${fmt(window._data.totalAngsuran)}`, 40, finalY + 30);
+document.getElementById('reset').addEventListener('click',()=>{
+  amountInput.value='';document.getElementById('rate').value='';document.getElementById('tenor').value='';
+  disbursementInput.value=localDateValue();
+  simulation=null;exportData=null;
+  document.getElementById('resultBox').style.display='none';
+  document.getElementById('stats').style.display='none';
+  document.getElementById('tablePanel').style.display='none';
+  document.querySelector('#table tbody').innerHTML='';
+});
 
-      // 📜 Footer di bawah halaman
-      doc.setFontSize(9);
-      doc.setTextColor(100, 100, 100);
-      doc.text('© 2025 Credit Union Remaung Kecubung. Semua Hak Dilindungi.', pageWidth / 2, pageHeight - 20, { align: 'center' });
+async function copyTextCompatible(text){
+  // Metode utama untuk browser yang mendukung Clipboard API.
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  }catch(e){
+    // Lanjutkan ke metode cadangan untuk browser Android / file lokal.
+  }
 
-      doc.save('simulasi_angsuran.pdf');
-    });
-  </script>
+  // Metode cadangan: bekerja pada lebih banyak browser yang tidak mengizinkan
+  // navigator.clipboard, termasuk sebagian konteks content://.
+  let field;
+  try{
+    field=document.createElement('textarea');
+    field.value=text;
+    field.setAttribute('readonly','');
+    field.style.position='fixed';
+    field.style.left='-9999px';
+    field.style.top='0';
+    field.style.opacity='0';
+    document.body.appendChild(field);
+    field.focus();
+    field.select();
+    field.setSelectionRange(0,field.value.length);
+    const copied=document.execCommand('copy');
+    field.remove();
+    if(copied) return true;
+  }catch(e){
+    if(field) field.remove();
+  }
+  return false;
+}
+
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+  if(!simulation)return;
+  const text=[
+    'Jumlah pinjaman: '+fmt(simulation.principal),
+    'Tenor: '+simulation.tenor+' bulan',
+    'Angsuran per bulan: '+fmt(simulation.regularPayment)
+  ].join('\n');
+
+  const b=document.getElementById('copyBtn');
+  const copied=await copyTextCompatible(text);
+  if(copied){
+    b.classList.add('copied');
+    b.title='Ringkasan berhasil disalin';
+    setTimeout(()=>{
+      b.classList.remove('copied');
+      b.title='Salin ringkasan pinjaman';
+    },1600);
+  }else{
+    // Pilihan terakhir agar pengguna tetap dapat menyalin secara manual.
+    window.prompt('Salin ringkasan berikut:',text);
+  }
+});
+
+document.getElementById('export').addEventListener('click',()=>{
+  if(!exportData)return alert('Harap lakukan perhitungan terlebih dahulu.');
+  const d=exportData;
+  const rows=[
+    ['SIMULASI ANGSURAN CREDIT UNION REMAUNG KECUBUNG'],
+    ['Tanggal Pencairan',d.disbursementDate],['Jumlah Pinjaman',d.principal],
+    ['Suku Bunga per Bulan (%)',d.rate],['Tenor (Bulan)',d.tenor],
+    ['Angsuran Normal',d.regularPayment],[],
+    ['Angsuran Ke','Tanggal','Pembayaran','Bunga','Pokok','Sisa Saldo'],
+    ...d.rows.map(r=>[r.month,r.date,r.payment,r.interest,r.principal,r.balance])
+  ];
+  const csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');
+  a.href=url;a.download='Simulasi_Angsuran_CU_Remaung_Kecubung.csv';a.click();URL.revokeObjectURL(url);
+});
+
+
+function loadLogoForPdf(){
+  return new Promise(resolve=>{
+    const source=document.querySelector('header img');
+    if(!source?.src){resolve(null);return;}
+    const img=new Image();
+    img.crossOrigin='anonymous';
+    img.onload=()=>resolve(img);
+    img.onerror=()=>resolve(null);
+    img.src=source.src;
+  });
+}
+
+document.getElementById('pdf').addEventListener('click',async()=>{
+  if(!exportData)return alert('Harap lakukan perhitungan terlebih dahulu.');
+  if(!window.jspdf?.jsPDF)return alert('Library PDF belum tersedia. Periksa koneksi internet.');
+
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:'portrait',unit:'pt',format:'a4'});
+  const pageWidth=doc.internal.pageSize.getWidth();
+  const margin=30;
+  const logo=await loadLogoForPdf();
+
+  // Header identitas CU dengan logo
+  doc.setFillColor(0,102,179);
+  doc.rect(0,0,pageWidth,76,'F');
+  if(logo){
+    try{
+      const canvas=document.createElement('canvas');
+      canvas.width=logo.naturalWidth||logo.width;
+      canvas.height=logo.naturalHeight||logo.height;
+      const ctx=canvas.getContext('2d');
+      // Latar putih berbentuk kotak membulat, mengikuti identitas logo pada web.
+      const radius=Math.min(canvas.width,canvas.height)*0.20;
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle='#ffffff';
+      ctx.beginPath();
+      ctx.roundRect(0,0,canvas.width,canvas.height,radius);
+      ctx.fill();
+      const pad=Math.min(canvas.width,canvas.height)*0.08;
+      const scale=Math.min((canvas.width-2*pad)/logo.naturalWidth,(canvas.height-2*pad)/logo.naturalHeight);
+      const w=logo.naturalWidth*scale, h=logo.naturalHeight*scale;
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(0,0,canvas.width,canvas.height,radius);
+      ctx.clip();
+      ctx.drawImage(logo,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
+      ctx.restore();
+      doc.addImage(canvas.toDataURL('image/png'),'PNG',margin,14,48,48);
+    }catch(e){
+      // Jika sumber logo menolak akses lintas domain, judul tetap dicetak.
+    }
+  }
+  doc.setTextColor(255,255,255);
+  doc.setFont('helvetica','bold');
+  doc.setFontSize(15);
+  doc.text('CREDIT UNION REMAUNG KECUBUNG',logo?88:margin,34);
+  doc.setFont('helvetica','normal');
+  doc.setFontSize(10);
+  doc.text('Simulasi Pinjaman',logo?88:margin,53);
+
+  doc.setTextColor(30,55,75);
+  doc.setFontSize(9);
+  doc.setFont('helvetica','bold');
+  doc.text('RINGKASAN PINJAMAN',margin,101);
+  doc.setFont('helvetica','normal');
+  doc.text('Jumlah Pinjaman: '+fmt(exportData.principal),margin,120);
+  doc.text('Suku Bunga: '+exportData.rate+'% per bulan',margin,137);
+  doc.text('Tenor: '+exportData.tenor+' bulan',margin+190,120);
+  doc.text('Angsuran Normal: '+fmt(exportData.regularPayment),margin+190,137);
+  const payoutDate=new Date(exportData.disbursementDate+'T00:00:00').toLocaleDateString('id-ID',{
+    day:'2-digit',month:'long',year:'numeric'
+  });
+  doc.text('Tanggal Pencairan: '+payoutDate,margin,154);
+
+  const body=exportData.rows.map(r=>[
+    r.month,r.date,fmt(r.payment),fmt(r.interest),fmt(r.principal),fmt(r.balance)
+  ]);
+  doc.autoTable({
+    head:[['Angsuran Ke','Tanggal','Angsuran','Bunga','Pokok','Sisa Saldo']],
+    body,
+    startY:168,
+    margin:{left:margin,right:margin,bottom:48},
+    tableWidth:435,
+    theme:'grid',
+    styles:{
+      font:'helvetica',fontSize:7,cellPadding:3,
+      textColor:[35,55,70],lineColor:[215,230,241],
+      lineWidth:0.35,halign:'right',overflow:'linebreak'
+    },
+    headStyles:{
+      fillColor:[0,102,179],textColor:[255,255,255],
+      fontStyle:'bold',fontSize:7,halign:'center'
+    },
+    alternateRowStyles:{fillColor:[238,247,253]},
+    columnStyles:{
+      0:{halign:'center',cellWidth:48},
+      1:{halign:'center',cellWidth:65},
+      2:{cellWidth:82},
+      3:{cellWidth:75},
+      4:{cellWidth:75},
+      5:{cellWidth:90}
+    },
+    didDrawPage:()=>{
+      const pageHeight=doc.internal.pageSize.getHeight();
+      doc.setDrawColor(210,226,238);
+      doc.line(margin,pageHeight-32,pageWidth-margin,pageHeight-32);
+      doc.setFontSize(8);
+      doc.setTextColor(105,125,140);
+      doc.text('Credit Union Remaung Kecubung',margin,pageHeight-18);
+      doc.text('Halaman '+doc.internal.getNumberOfPages(),pageWidth-margin,pageHeight-18,{align:'right'});
+    }
+  });
+
+  let y=doc.lastAutoTable.finalY+18;
+  if(y>doc.internal.pageSize.getHeight()-65){
+    doc.addPage();
+    y=45;
+  }
+  // Ringkasan total memakai lebar dan posisi yang sama persis dengan tabel jadwal.
+  const summaryX=margin;
+  const summaryY=y-5;
+  const summaryW=435; // Sama dengan jumlah lebar keenam kolom tabel.
+  const colW=summaryW/3;
+  const summaryH=40;
+
+  doc.setFillColor(238,247,253);
+  doc.roundedRect(summaryX,summaryY,summaryW,summaryH,3,3,'F');
+
+  const totals=[
+    ['TOTAL POKOK',fmt(exportData.totalPrincipal)],
+    ['TOTAL BUNGA',fmt(exportData.totalInterest)],
+    ['TOTAL DIBAYAR',fmt(exportData.totalPaid)]
+  ];
+
+  totals.forEach((item,index)=>{
+    const centerX=summaryX+(colW*index)+(colW/2);
+    doc.setTextColor(65,91,110);
+    doc.setFont('helvetica','bold');
+    doc.setFontSize(7.5);
+    doc.text(item[0],centerX,summaryY+15,{align:'center'});
+    doc.setTextColor(20,52,75);
+    doc.setFontSize(9);
+    doc.text(item[1],centerX,summaryY+30,{align:'center'});
+  });
+
+
+  doc.save('Simulasi_Angsuran_CU_Remaung_Kecubung.pdf');
+});
+</script>
 </body>
 </html>
